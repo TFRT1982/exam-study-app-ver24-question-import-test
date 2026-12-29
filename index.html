@@ -3305,11 +3305,15 @@ async function showSavedQuestions() {
 
     } catch (error) {
 
-      console.error(error);
+      console.error("問題JSON読み込みエラー:", error);
+
+      const errorMessage =
+        error?.message ||
+        "原因を特定できないエラーが発生しました。";
 
       alert(
-        "読み込みに失敗しました：" +
-        error.message
+        "問題JSONの読み込みに失敗しました。\n" +
+        errorMessage
       );
     }
   }
