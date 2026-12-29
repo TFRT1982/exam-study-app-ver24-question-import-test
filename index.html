@@ -3283,7 +3283,16 @@ async function showSavedQuestions() {
           } = q;
           
           // 学習履歴を除いた教材データを保存
-          store.add(questionData);
+          const addRequest = store.add(questionData);
+
+          // 保存時の具体的なエラーを取得
+          addRequest.onerror = () => {
+            console.error(
+              "問題保存エラー:",
+              addRequest.error
+            );
+          };
+
         
         });
 
